@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The River That Follows Us · Tiny Futures</title>
+<link rel="stylesheet" href="game.css">
+<script defer src="dist/browser/game.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <a id="identity" href="worlds.html" aria-label="Explore all worlds"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="23" cy="25" r="14"/><ellipse cx="23" cy="25" rx="23" ry="6" transform="rotate(-32 23 25)"/><path fill="currentColor" d="M36 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg>
+  <div><small>Tiny Futures · Worlds ▾</small><h1>The River That Follows Us</h1></div></a>
+  <div id="clock"><b id="season"></b><span id="weather"></span></div>
+  <nav>
+    <button id="timelines" aria-label="Timelines and sharing" title="Timelines and sharing"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8m12-7q0 5-12 5"/></svg></button>
+    <button id="sound" aria-label="Sound" aria-pressed="false" title="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+    <button id="guide" aria-label="How to play" title="How to play">?</button>
+    <button id="reset" aria-label="Restart scenario" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div id="stats">
+    <span><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 6 0 0 1 14 0v2M16 5q5 2 0 6m2 2q5 2 4 7"/></svg><b id="people"></b> villagers</span>
+    <span><svg viewBox="0 0 24 24"><path d="M3 21 18 6M7 17q-6-1-4-7 5 1 4 7 1 6 7 4-1-5-7-4Zm5-5Q6 11 8 5q5 1 4 7 1 6 7 4-1-5-7-4Zm4-4q-1-6 6-6 0 7-6 6Z"/></svg><b id="food"></b> food</span>
+    <span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C-8 8 6 0 12 7 18 0 32 8 12 21Z"/></svg><b id="health"></b> well-being</span>
+  </div>
+  <div id="board">
+    <canvas id="scene" width="1560" height="1140"></canvas>
+    <div id="grid" role="group" aria-label="Village tiles"></div>
+  </div>
+</main>
+<footer>
+  <div id="hint" role="status"></div>
+  <div id="play">
+    <div id="tools">
+      <button data-tool="signal"><canvas></canvas>Signal</button>
+      <button data-tool="farm"><canvas></canvas>Farm</button>
+      <button data-tool="forest"><canvas></canvas>Forest</button>
+      <button data-tool="move"><canvas></canvas>Relocate</button>
+    </div>
+    <button id="commit" class="primary" hidden>Advance season →</button>
+  </div>
+  <button id="results" class="primary" hidden>Village report</button>
+</footer>
+<dialog id="ending">
+  <form method="dialog"><button aria-label="View world">×</button></form>
+  <h2 id="outcome"></h2><p id="report"></p>
+  <details><summary>Six seasons of decisions</summary><ol id="record"></ol></details>
+  <button id="review">Inspect seasons, branch or share →</button>
+  <button id="again" class="primary">Replay this world ↻</button>
+</dialog>
+<dialog id="archive" aria-labelledby="archiveTitle">
+  <form method="dialog"><button aria-label="Close timelines">×</button></form>
+  <h2 id="archiveTitle">Timelines</h2>
+  <div class="picks">
+    <label>Inspect<select id="inspect"></select></label>
+    <label>Compare with<select id="compare"></select></label>
+  </div>
+  <div id="cuts" role="group" aria-label="After season"></div>
+  <div id="worlds"></div>
+  <p id="difference"></p>
+  <div class="actions">
+    <button id="fork" class="primary">Branch here</button>
+    <button id="openLine">Open timeline</button>
+  </div>
+  <section id="sharing">
+    <h3>Share this world</h3>
+    <div class="actions" id="modes">
+      <button data-mode="challenge">Challenge</button>
+      <button data-mode="succession">Succession</button>
+      <button data-mode="fork">Fork</button>
+    </div>
+    <p id="explain"></p>
+    <div class="actions"><input readonly id="code" aria-label="World code or link"><button id="copy">Copy</button></div>
+    <p id="scope"></p>
+    <div class="actions"><input id="paste" aria-label="Paste world code or link" placeholder="Paste world code or link" maxlength="2048"><button id="import">Play</button></div>
+    <p id="notice" role="status"></p>
+  </section>
+  <p id="storage"></p>
+</dialog>
+<dialog id="help">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>Keep the village thriving</h2>
+  <p>Inspect a farm or home, or choose a tool. Select a marked spot to preview one change, then advance the season. Choose the same tool again to cancel.</p>
+  <p>Use the branch icon to inspect past seasons, compare worlds or exchange playable histories.</p>
+  <p id="rules"></p>
+  <p>A family moves to shelter when water crosses its home. Storms flood tiles sharing a river edge. A forest sharing an edge with a threatened tile blocks that flood. It cannot stop the river itself.</p>
+  <p>Blue ripples mark floodwater. A check marks a protected site, a red warning means displacement or crop loss. The tower follows the far right bank. Columns run from the top toward the right, rows toward the left.</p>
+</dialog>
+</body>
+</html>

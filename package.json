@@ -1,0 +1,14 @@
+{
+  "name": "tiny-futures",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && esbuild src/game.ts src/worlds.ts --bundle --outdir=dist/browser",
+    "test": "pnpm run build && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}

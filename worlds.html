@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worlds · Tiny Futures</title>
+<link rel="stylesheet" href="worlds.css">
+<script defer src="dist/browser/worlds.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <button id="home"><span>✧</span> Tiny Futures <i>Worlds ▾</i></button>
+  <nav>
+    <button id="audio" aria-pressed="false">Sound off</button>
+    <button id="history">Timelines</button>
+    <button id="guide" aria-label="How to play">?</button>
+  </nav>
+</header>
+<main id="gallery">
+  <div class="intro"><h1>Choose a world</h1><button id="enter">Open a world code</button></div>
+  <div id="collection"></div>
+</main>
+<main id="study" hidden>
+  <div id="heading">
+    <small id="chapter"></small>
+    <h1 id="title"></h1>
+    <p id="goal"></p>
+  </div>
+  <div id="stage"><canvas id="art" width="1140" height="660" role="img"></canvas></div>
+  <div id="controls">
+    <div id="meter"><b id="beat"></b><span id="status"></span></div>
+    <p id="event" aria-live="polite"></p>
+    <div id="commands"></div>
+    <div id="advance"><p id="hint"></p><div class="pair"><button id="preview" aria-pressed="false">Preview</button><button class="gold" id="go">Advance →</button></div></div>
+    <div id="result" hidden>
+      <p id="outcome"></p>
+      <button id="review" class="gold">Rewind &amp; branch</button>
+      <button id="reset">Play again</button>
+      <button id="next">Next world →</button>
+    </div>
+  </div>
+</main>
+<dialog id="rules">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="ruleTitle"></h2><p id="rule"></p><p id="help"></p>
+  <p>Pick an action and advance one beat. Inspect a previous beat in Timelines to try another path.</p>
+  <button id="restart">Restart this world</button>
+</dialog>
+<dialog id="library">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>Timelines</h2>
+  <div class="pair">
+    <label>Inspect<select id="which"></select></label>
+    <label>Compare<select id="other"></select></label>
+  </div>
+  <div id="cuts"></div>
+  <div id="panels" class="pair"></div>
+  <p id="delta"></p>
+  <button id="branch" class="gold">Branch</button>
+  <button id="resume">Resume</button>
+  <hr>
+  <h3>Share this world</h3>
+  <div id="modes">
+    <button data-mode="challenge">Challenge</button>
+    <button data-mode="succession">Succession</button>
+    <button data-mode="fork">Fork</button>
+  </div>
+  <p id="description"></p>
+  <label id="permission" hidden><input type="checkbox" id="agree"> Include the discarded paths that form this world's echo terrain.</label>
+  <div class="pair"><input readonly id="code" aria-label="Share code or URL"><button id="copy">Copy</button></div>
+  <p id="availability"></p>
+  <button id="exchange">Open a world code</button>
+  <p id="storage"></p>
+</dialog>
+<dialog id="importer">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>Open a shared world</h2>
+  <p>Paste a Tiny Futures experiment code or link.</p>
+  <div class="pair"><input id="incoming" aria-label="World code" maxlength="2048"><button class="gold" id="load">Open</button></div>
+  <p id="error" role="alert"></p>
+</dialog>
+</body>
+</html>

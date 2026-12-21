@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Arrivals · Tiny Futures</title>
+<style>
+  body { margin: 5vh auto; padding: 0 5vw; max-width: 42rem; background: #0a2029; color: #d9f9ef; font: 1rem/1.6 system-ui }
+  h1 { font: 2.6rem Georgia; margin: .25em 0 }
+  section { display: flex; gap: 1rem; text-align: center }
+  section p { background: #123844; padding: 1rem .3rem; flex: 1; border-radius: 50% 50% 1rem 1rem }
+  strong { display: block; font-size: 1.4rem; color: #ffc777 }
+  button { background: #9ce6d0; border: 0; border-radius: .6rem; padding: .7rem; margin: .3rem 0; font: inherit; color: #0a2029 }
+  button:disabled { opacity: .4 }
+</style>
+<main>
+  Tiny Futures · Simulation study
+  <h1>The Two Arrivals</h1>
+  Help both Sailbacks find shelter. Two strands form an arch.
+  Fibre adds a strand. Grit removes one or buries an empty bed.
+  <section>
+    <p>Bellbank<strong id="B"></strong></p>
+    <p>The Hollow<strong id="H"></strong></p>
+  </section>
+  <div id="status" aria-live="polite"></div>
+  <button id="left">Send to Bellbank</button>
+  <button id="right">Send to the Hollow</button>
+  <p id="result"></p>
+  <button id="fork">Fork after pulse 3</button>
+  <button id="reset">Restart</button>
+  <details><summary>Event history</summary><ol id="history"></ol></details>
+</main>
+<script type="module" src="./dist/view.js"></script>
+</html>
